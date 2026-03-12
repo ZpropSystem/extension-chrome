@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Operator Mode</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #111b21;
+      color: #e9edef;
+    }
+
+    .container {
+      background: #111b21;
+    }
+
+    .header {
+      background: #202c33;
+      color: #00a884;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #2a3942;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.8;
+      color: #8696a0;
+    }
+
+    .status-bar {
+      padding: 16px 20px;
+      background: #1e2a30;
+      border-bottom: 1px solid #2a3942;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #e9edef;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00a884;
+    }
+
+    .status-dot.inactive {
+      background: #667781;
+    }
+
+    .main-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: #667781;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .main-toggle.active {
+      background: #00a884;
+    }
+
+    .main-toggle::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: white;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .main-toggle.active::after {
+      transform: translateX(24px);
+    }
+
+    .content {
+      padding: 20px;
+      max-height: 500px;
+      overflow-y: auto;
+      background: #111b21;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #00a884;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2a3942;
+    }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #1f2c34;
+    }
+
+    .option:last-child {
+      border-bottom: none;
+    }
+
+    .option-info {
+      flex: 1;
+      padding-right: 12px;
+    }
+
+    .option-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e9edef;
+      margin-bottom: 3px;
+    }
+
+    .option-description {
+      font-size: 12px;
+      color: #8696a0;
+      line-height: 1.4;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #667781;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.active {
+      background: #00a884;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: white;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(20px);
+    }
+
+    .select-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-btn {
+      padding: 8px 14px;
+      border: 1px solid #2a3942;
+      border-radius: 8px;
+      background: #1e2a30;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+      color: #e9edef;
+    }
+
+    .select-btn:hover {
+      border-color: #00a884;
+      background: #2a3942;
+    }
+
+    .select-btn.active {
+      background: #00a884;
+      color: white;
+      border-color: #00a884;
+    }
+
+    .action-buttons {
+      padding: 16px 20px;
+      background: #1e2a30;
+      border-top: 1px solid #2a3942;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #00a884;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #06cf9c;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 168, 132, 0.3);
+    }
+
+    .btn-secondary {
+      background: #2a3942;
+      color: #e9edef;
+      border: 1px solid #3b4a54;
+    }
+
+    .btn-secondary:hover {
+      background: #374248;
+    }
+
+    .footer {
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #667781;
+      background: #1e2a30;
+      border-top: 1px solid #2a3942;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1e2a30;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3b4a54;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4a5a64;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>
+        <span style="font-size: 24px;">⚡</span>
+        Operator Mode
+      </h1>
+      <p>Control total de ruido visual</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-indicator">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Inactivo</span>
+      </div>
+      <div class="main-toggle" id="mainToggle"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      
+      <!-- Filtros Section -->
+      <div class="section">
+        <div class="section-title">🎯 Filtros de Ruido</div>
+        
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar Archivados</div>
+            <div class="option-description">Elimina la sección de chats archivados</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.hideArchived"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar Badges</div>
+            <div class="option-description">Elimina círculos verdes de no leídos</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.hideBadges"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar Previews</div>
+            <div class="option-description">Reduce visibilidad de mensajes preview</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.hidePreviews"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar Grupos</div>
+            <div class="option-description">Filtra todos los chats grupales</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.hideGroups"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Colapsar Grupos Inactivos</div>
+            <div class="option-description">Minimiza grupos sin actividad reciente</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.collapseInactiveGroups"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Resaltar No Leídos</div>
+            <div class="option-description">Priorización visual con colores</div>
+          </div>
+          <div class="toggle-switch" data-config="filters.highlightUnread"></div>
+        </div>
+      </div>
+
+      <!-- Visual Mode Section -->
+      <div class="section">
+        <div class="section-title">🎨 Modo Visual</div>
+        <div class="select-group">
+          <button class="select-btn active" data-mode="default">Normal</button>
+          <button class="select-btn" data-mode="night">Nocturno</button>
+          <button class="select-btn" data-mode="highContrast">Alto Contraste</button>
+        </div>
+      </div>
+
+      <!-- Font Size Section -->
+      <div class="section">
+        <div class="section-title">🔤 Tamaño de Texto</div>
+        <div class="select-group">
+          <button class="select-btn" data-font="small">Pequeño</button>
+          <button class="select-btn active" data-font="normal">Normal</button>
+          <button class="select-btn" data-font="large">Grande</button>
+        </div>
+      </div>
+
+      <!-- Spacing Section -->
+      <div class="section">
+        <div class="section-title">📏 Espaciado</div>
+        <div class="select-group">
+          <button class="select-btn" data-spacing="compact">Compacto</button>
+          <button class="select-btn active" data-spacing="normal">Normal</button>
+          <button class="select-btn" data-spacing="comfortable">Cómodo</button>
+        </div>
+      </div>
+
+      <!-- Productivity Section -->
+      <div class="section">
+        <div class="section-title">⚡ Productividad</div>
+        
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Badges de Tiempo</div>
+            <div class="option-description">Muestra antigüedad de mensajes</div>
+          </div>
+          <div class="toggle-switch" data-config="productivity.showTimeBadges"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Panel de Estadísticas</div>
+            <div class="option-description">Métricas en tiempo real</div>
+          </div>
+          <div class="toggle-switch" data-config="productivity.showQuickStats"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Contactos Frecuentes</div>
+            <div class="option-description">Acceso rápido a chats fijados</div>
+          </div>
+          <div class="toggle-switch" data-config="productivity.showFrequentContacts"></div>
+        </div>
+      </div>
+
+      <!-- Privacy Section -->
+      <div class="section">
+        <div class="section-title">🔒 Privacidad</div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Anti-Revoke</div>
+            <div class="option-description">Ver mensajes eliminados por otros</div>
+          </div>
+          <div class="toggle-switch" data-config="privacy.antiRevoke"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar "En línea"</div>
+            <div class="option-description">No ver estado en línea de otros</div>
+          </div>
+          <div class="toggle-switch" data-config="privacy.hideOnlineStatus"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar "Escribiendo"</div>
+            <div class="option-description">No ver cuando otros escriben</div>
+          </div>
+          <div class="toggle-switch" data-config="privacy.hideTypingStatus"></div>
+        </div>
+
+        <div class="option">
+          <div class="option-info">
+            <div class="option-label">Ocultar Ticks Azules</div>
+            <div class="option-description">Atenuar confirmaciones de lectura</div>
+          </div>
+          <div class="toggle-switch" data-config="privacy.hideReadReceipts"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn btn-secondary" id="resetBtn">Restablecer</button>
+      <button class="btn btn-primary" id="saveBtn">Guardar</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      v1.0.7 | Zero dependencias | 100% local
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

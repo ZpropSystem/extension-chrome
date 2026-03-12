@@ -1,0 +1,514 @@
+/**
+ * WhatsApp Operator Mode - Styles
+ * Minimalismo extremo + Productividad operativa
+ * Zero elementos decorativos innecesarios
+ */
+
+/* ==========================================================================
+   CORE: OPERATOR MODE ACTIVATION
+   ========================================================================== */
+
+/* Clase base cuando está activo */
+body.operator-mode-active {
+  /* Variables de tema por defecto */
+  --operator-bg-primary: #ffffff;
+  --operator-bg-secondary: #f0f2f5;
+  --operator-text-primary: #111b21;
+  --operator-text-secondary: #667781;
+  --operator-accent-blue: #2563eb;
+  --operator-accent-green: #10b981;
+  --operator-accent-red: #ef4444;
+  --operator-border: #e9edef;
+  --operator-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   LAYER 1: REDUCCIÓN DE RUIDO VISUAL
+   ========================================================================== */
+
+/* Eliminar todas las animaciones y transiciones distractoras */
+body.operator-mode-active * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Excepciones: mantener transiciones en interacciones críticas */
+body.operator-mode-active button:hover,
+body.operator-mode-active .operator-toggle-btn {
+  transition: all 0.2s ease !important;
+}
+
+/* Reducir opacidad de elementos secundarios */
+body.operator-mode-active [data-operator-dimmed="true"] {
+  opacity: 0.5 !important;
+}
+
+/* Ocultar completamente elementos marcados */
+body.operator-mode-active [data-operator-hidden="true"] {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* ==========================================================================
+   LAYER 2: SISTEMA DE PRIORIZACIÓN VISUAL
+   ========================================================================== */
+
+/* Prioridad ALTA (mensajes sin leer) */
+body.operator-mode-active [data-operator-priority="high"] {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+  border-left: 3px solid var(--operator-accent-blue) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+/* Prioridad MEDIA (chats fijados) */
+body.operator-mode-active [data-operator-priority="medium"] {
+  background-color: rgba(16, 185, 129, 0.05) !important;
+  border-left: 2px solid var(--operator-accent-green) !important;
+  opacity: 0.9 !important;
+}
+
+/* Prioridad BAJA (resto) */
+body.operator-mode-active [data-operator-priority="low"] {
+  opacity: 0.5 !important;
+  filter: grayscale(0.3);
+}
+
+/* Hover states para mejor feedback */
+body.operator-mode-active [data-operator-priority]:hover {
+  opacity: 1 !important;
+  filter: grayscale(0) !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Badge de tiempo desde último mensaje */
+.operator-time-badge {
+  position: absolute !important;
+  top: 8px;
+  right: 12px;
+  background: var(--operator-accent-blue);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+  z-index: 10;
+  pointer-events: none;
+  letter-spacing: 0.3px;
+}
+
+/* Variantes de color según antigüedad */
+.operator-time-badge[data-age="recent"] {
+  background: var(--operator-accent-green);
+}
+
+.operator-time-badge[data-age="old"] {
+  background: var(--operator-text-secondary);
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   LAYER 3: FILTROS INTELIGENTES
+   ========================================================================== */
+
+/* Grupos colapsados (inactivos) */
+body.operator-mode-active [data-operator-collapsed="true"] {
+  max-height: 48px !important;
+  overflow: hidden !important;
+  opacity: 0.3 !important;
+  transition: opacity 0.15s ease !important;
+}
+
+body.operator-mode-active [data-operator-collapsed="true"]:hover {
+  opacity: 0.7 !important;
+  max-height: none !important;
+}
+
+/* Elementos filtrados completamente ocultos */
+body.operator-mode-active [data-operator-filtered] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   LAYER 4: MEJORAS DE PRODUCTIVIDAD
+   ========================================================================== */
+
+/* Quick Stats Panel - Esquina superior derecha */
+.operator-stats-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: white;
+  border: 1px solid var(--operator-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 9998;
+  box-shadow: 0 2px 8px var(--operator-shadow);
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.operator-stats-panel .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.operator-stats-panel .stat-label {
+  color: var(--operator-text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.operator-stats-panel .stat-value {
+  color: var(--operator-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Contactos Frecuentes Bar */
+.operator-frequent-contacts {
+  position: sticky;
+  top: 0;
+  background: var(--operator-bg-secondary);
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--operator-border);
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.operator-frequent-contacts::-webkit-scrollbar {
+  display: none;
+}
+
+.operator-frequent-contacts .frequent-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--operator-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.frequent-contact-btn {
+  background: white;
+  border: 1px solid var(--operator-border);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--operator-text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease !important;
+}
+
+.frequent-contact-btn:hover {
+  background: var(--operator-accent-blue);
+  color: white;
+  border-color: var(--operator-accent-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px var(--operator-shadow);
+}
+
+/* Enhanced Search */
+body.operator-mode-active .operator-search-enhanced {
+  border: 2px solid var(--operator-accent-blue) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  background: white !important;
+}
+
+body.operator-mode-active .operator-search-enhanced:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* ==========================================================================
+   LAYER 5: BOTÓN FLOTANTE TOGGLE
+   ========================================================================== */
+
+.operator-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.operator-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.operator-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.operator-toggle-btn.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  animation: pulse 2s ease-in-out infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(16, 185, 129, 0.5); }
+}
+
+/* ==========================================================================
+   VISUAL MODES: NOCTURNO, ALTO CONTRASTE
+   ========================================================================== */
+
+/* MODO NOCTURNO */
+body.operator-mode-active[data-visual-mode="night"] {
+  --operator-bg-primary: #121212;
+  --operator-bg-secondary: #1e1e1e;
+  --operator-text-primary: #e0e0e0;
+  --operator-text-secondary: #9e9e9e;
+  --operator-accent-blue: #4682b4;
+  --operator-accent-green: #2e7d32;
+  --operator-border: #2d2d2d;
+  --operator-shadow: rgba(0, 0, 0, 0.5);
+}
+
+body.operator-mode-active[data-visual-mode="night"] {
+  background: var(--operator-bg-primary) !important;
+  color: var(--operator-text-primary) !important;
+}
+
+body.operator-mode-active[data-visual-mode="night"] [data-operator-priority="high"] {
+  background-color: rgba(70, 130, 180, 0.15) !important;
+}
+
+body.operator-mode-active[data-visual-mode="night"] .operator-stats-panel {
+  background: rgba(30, 30, 30, 0.95);
+  border-color: var(--operator-border);
+}
+
+/* MODO ALTO CONTRASTE */
+body.operator-mode-active[data-visual-mode="highContrast"] {
+  --operator-bg-primary: #000000;
+  --operator-bg-secondary: #1a1a1a;
+  --operator-text-primary: #ffffff;
+  --operator-text-secondary: #cccccc;
+  --operator-accent-blue: #00bfff;
+  --operator-accent-green: #00ff00;
+  --operator-accent-red: #ff0000;
+  --operator-border: #444444;
+}
+
+body.operator-mode-active[data-visual-mode="highContrast"] * {
+  font-weight: 600 !important;
+  border-width: 2px !important;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD: TAMAÑOS Y ESPACIADO
+   ========================================================================== */
+
+/* Tamaño de fuente */
+body.operator-mode-active[data-font-size="small"] {
+  font-size: 13px !important;
+}
+
+body.operator-mode-active[data-font-size="large"] {
+  font-size: 16px !important;
+}
+
+/* Espaciado */
+body.operator-mode-active[data-spacing="compact"] [data-testid^="cell-frame"] {
+  padding: 8px 12px !important;
+  min-height: 56px !important;
+}
+
+body.operator-mode-active[data-spacing="comfortable"] [data-testid^="cell-frame"] {
+  padding: 16px 20px !important;
+  min-height: 80px !important;
+}
+
+/* ==========================================================================
+   MODO LECTURA RÁPIDA (Hover Preview)
+   ========================================================================== */
+
+body.operator-mode-active [data-operator-dimmed="true"]:hover {
+  opacity: 1 !important;
+  max-height: none !important;
+}
+
+/* Restaurar preview al hacer hover en chat */
+body.operator-mode-active [data-testid^="cell-frame"]:hover [data-operator-dimmed="true"] {
+  opacity: 0.8 !important;
+  max-height: 60px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADAPTATIONS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .operator-stats-panel {
+    right: 8px;
+    top: 8px;
+    padding: 8px 10px;
+    gap: 12px;
+  }
+  
+  .operator-stats-panel .stat-value {
+    font-size: 14px;
+  }
+  
+  .operator-toggle-btn {
+    width: 48px;
+    height: 48px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .operator-frequent-contacts {
+    padding: 8px 12px;
+  }
+  
+  .frequent-contact-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   INDICADORES DE CONEXIÓN
+   ========================================================================== */
+
+.connection-status {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 9999;
+  display: none;
+  letter-spacing: 0.3px;
+}
+
+.connection-status.online {
+  background: rgba(16, 185, 129, 0.9);
+  color: white;
+}
+
+.connection-status.offline {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  display: block;
+}
+
+.connection-status.connecting {
+  background: rgba(251, 191, 36, 0.9);
+  color: #111b21;
+  display: block;
+}
+
+/* ==========================================================================
+   UTILITIES & OVERRIDES
+   ========================================================================== */
+
+/* Forzar minimalismo en badges nativos de WhatsApp */
+body.operator-mode-active span[data-testid="icon-unread-count"] {
+  display: none !important;
+}
+
+/* Simplificar avatares en modo operador */
+body.operator-mode-active img[alt*="profile"] {
+  filter: grayscale(0.4) !important;
+  opacity: 0.8 !important;
+}
+
+body.operator-mode-active [data-operator-priority="high"] img[alt*="profile"] {
+  filter: grayscale(0) !important;
+  opacity: 1 !important;
+}
+
+/* Eliminar backgrounds decorativos */
+body.operator-mode-active [data-asset-intro-background] {
+  opacity: 0.05 !important;
+}
+
+/* Scrollbar minimalista */
+body.operator-mode-active ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.operator-mode-active ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.operator-mode-active ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+body.operator-mode-active ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   PRINT STYLES (Para exportación)
+   ========================================================================== */
+
+@media print {
+  .operator-toggle-btn,
+  .operator-stats-panel,
+  .operator-frequent-contacts {
+    display: none !important;
+  }
+  
+  body.operator-mode-active * {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* ==========================================================================
+   PERFORMANCE OPTIMIZATIONS
+   ========================================================================== */
+
+/* GPU Acceleration para elementos que se mueven */
+.operator-toggle-btn,
+.operator-stats-panel,
+.frequent-contact-btn {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Limitar repaints */
+body.operator-mode-active [data-testid^="cell-frame"] {
+  contain: layout style paint;
+}

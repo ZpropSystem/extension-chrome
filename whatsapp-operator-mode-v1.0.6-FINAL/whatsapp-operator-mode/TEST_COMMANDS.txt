@@ -1,0 +1,34 @@
+=== TEST 1: Check if #main exists and what's in it ===
+const main = document.querySelector('#main');
+console.log('1. #main exists:', !!main);
+if (main) {
+  console.log('   display:', window.getComputedStyle(main).display);
+  console.log('   innerHTML length:', main.innerHTML.length);
+  console.log('   textContent preview:', main.textContent.slice(0, 100));
+}
+
+=== TEST 2: Look for chat content elements ===
+console.log('\n2. Chat content elements:');
+console.log('   [data-testid="msg-container"]:', document.querySelectorAll('[data-testid="msg-container"]').length);
+console.log('   [data-testid="chat-header-container"]:', !!document.querySelector('[data-testid="chat-header-container"]'));
+console.log('   Message divs with role="article":', document.querySelectorAll('div[role="article"]').length);
+
+=== TEST 3: Check all main containers ===
+console.log('\n3. Main containers:');
+console.log('   #pane-side:', !!document.querySelector('#pane-side'));
+console.log('   #side:', !!document.querySelector('#side'));
+console.log('   [data-testid="pane-side"]:', !!document.querySelector('[data-testid="pane-side"]'));
+
+=== TEST 4: Find the actual selected chat ===
+console.log('\n4. Selected chat:');
+const selectedChat = document.querySelector('[aria-selected="true"]');
+console.log('   Has selected row:', !!selectedChat);
+if (selectedChat) {
+  const name = selectedChat.querySelector('span[title]');
+  console.log('   Selected chat name:', name?.getAttribute('title'));
+}
+
+=== TEST 5: Is "Anais Espinoza" text visible anywhere? ===
+console.log('\n5. Content check:');
+console.log('   Page contains "Anais Espinoza":', document.body.innerText.includes('Anais Espinoza'));
+console.log('   #main contains "Anais":', document.querySelector('#main')?.innerText.includes('Anais') ?? false);
